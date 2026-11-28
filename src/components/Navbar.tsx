@@ -16,8 +16,9 @@ export function Navbar() {
             alt="Paktura Logo — Offline Invoice & Resibo App Philippines"
             width={34}
             height={34}
+            sizes="34px"
+            quality={75}
             className="rounded-lg shadow-sm"
-            priority
           />
           <span>paktura</span>
         </Link>

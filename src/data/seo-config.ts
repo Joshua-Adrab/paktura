@@ -2,6 +2,8 @@ export const SITE_CONFIG = {
   name: "Paktura",
   legalName: "Paktura Philippines",
   domain: "https://paktura.click",
+  gtmId: "GTM-PN76BC9X",
+  googleSiteVerification: "Rxvcy6c3kuRgVWk09QDS-0_t1Sx1Wt5GGOj6R20Jtrk",
   packageId: "ph.paktura.invoice.receipt.resibo",
   playStoreUrl:
     "https://play.google.com/store/apps/details?id=ph.paktura.invoice.receipt.resibo",

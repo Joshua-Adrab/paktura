@@ -12,13 +12,18 @@
   body {
     background-color: #F7F8FC;
     color: #1B2452;
-    overflow-x: hidden;
+    overflow-x: clip;
   }
 
   ::selection {
     background-color: #3B46F2;
     color: #FFFFFF;
   }
+}
+
+.content-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 600px;
 }
 
 /* Subtle architectural grid from the proposed UI, tinted in Paktura Indigo/Royal Blue */

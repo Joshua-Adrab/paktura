@@ -2,6 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { SITE_CONFIG } from "@/data/seo-config";
+import {
+  GooglePlayButton,
+  AppStoreComingSoonButton,
+} from "@/components/StoreButtons";
 import { SEO_ARTICLES, getArticleBySlug } from "@/data/articles";
 
 export async function generateStaticParams() {
@@ -475,25 +479,18 @@ export default async function BlogPostPage({
             Works 100% offline with 300 DPI Messenger PNGs, 9 vector PDF &amp;
             58mm/80mm thermal templates, and 17 currencies.
           </p>
-          <div className="mt-6 flex flex-wrap gap-4">
-            <a
-              href={SITE_CONFIG.playStoreUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full bg-paktura-electric px-6 py-3.5 text-xs font-extrabold text-white shadow-glow transition hover:bg-white hover:text-paktura-navy"
-            >
-              <span>Download Paktura on Google Play</span>
-              <span aria-hidden="true">&rarr;</span>
-            </a>
+          <div className="mt-6 flex flex-wrap items-center gap-4">
+            <GooglePlayButton compact />
+            <AppStoreComingSoonButton theme="dark" compact />
             <Link
               href="/blog"
-              className="inline-flex items-center gap-2 rounded-full border border-white/25 px-6 py-3.5 text-xs font-extrabold text-white transition hover:bg-white/10"
+              className="inline-flex items-center gap-2 rounded-full border border-white/25 px-5 py-3 text-xs font-extrabold text-white transition hover:bg-white/10"
             >
               <span>Browse All 10 In-Depth Guides</span>
             </Link>
             <Link
               href="/html-sitemap"
-              className="inline-flex items-center gap-2 rounded-full border border-white/25 px-6 py-3.5 text-xs font-extrabold text-white transition hover:bg-white/10"
+              className="inline-flex items-center gap-2 rounded-full border border-white/25 px-5 py-3 text-xs font-extrabold text-white transition hover:bg-white/10"
             >
               <span>Full Topic Directory</span>
             </Link>

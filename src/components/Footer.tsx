@@ -2,16 +2,21 @@ import Link from "next/link";
 import Image from "next/image";
 import { SITE_CONFIG } from "@/data/seo-config";
 import { SEO_ARTICLES } from "@/data/articles";
+import {
+  GooglePlayButton,
+  AppStoreComingSoonButton,
+} from "@/components/StoreButtons";
 
 export function Footer() {
   return (
-    <footer className="border-t border-paktura-navy/15 bg-paktura-charcoal text-white">
+    <footer className="content-auto border-t border-paktura-navy/15 bg-paktura-charcoal text-white">
       <div className="mx-auto max-w-7xl px-6 py-16 lg:px-10">
         <div className="grid grid-cols-1 gap-12 md:grid-cols-2 lg:grid-cols-12">
           {/* Col 1: Brand & Download */}
           <div className="lg:col-span-4">
             <Link
               href="/"
+              prefetch={false}
               className="flex items-center gap-3 text-xl font-extrabold tracking-tight text-white"
             >
               <Image
@@ -19,6 +24,8 @@ export function Footer() {
                 alt="Paktura Logo"
                 width={36}
                 height={36}
+                sizes="36px"
+                quality={75}
                 className="rounded-xl"
               />
               <span>Paktura</span>
@@ -28,16 +35,9 @@ export function Footer() {
               digital resibo app, and price quotation tool built for Filipino
               freelancers, online sellers, and small businesses.
             </p>
-            <div className="mt-6 flex flex-wrap gap-3">
-              <a
-                href={SITE_CONFIG.playStoreUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2.5 rounded-xl bg-paktura-electric px-5 py-3 text-xs font-bold text-white shadow-glow transition hover:bg-paktura-royal"
-              >
-                <span>Get it on Google Play</span>
-                <span aria-hidden="true">&rarr;</span>
-              </a>
+            <div className="mt-6 flex flex-wrap items-center gap-3">
+              <GooglePlayButton compact />
+              <AppStoreComingSoonButton theme="dark" compact />
             </div>
             <p className="mt-4 text-xs text-slate-400">
               Package ID:{" "}
@@ -54,42 +54,42 @@ export function Footer() {
             </h3>
             <ul className="mt-4 space-y-2.5 text-sm text-slate-300">
               <li>
-                <Link href="/#features" className="hover:text-white">
+                <Link href="/#features" prefetch={false} className="hover:text-white">
                   Offline Invoice &amp; Resibo Features
                 </Link>
               </li>
               <li>
-                <Link href="/#templates" className="hover:text-white">
+                <Link href="/#templates" prefetch={false} className="hover:text-white">
                   9 PDF, 300 DPI PNG &amp; Thermal Templates
                 </Link>
               </li>
               <li>
-                <Link href="/#pricing" className="hover:text-white">
+                <Link href="/#pricing" prefetch={false} className="hover:text-white">
                   Free Plan vs. Paktura Pro (&#8369;99/mo)
                 </Link>
               </li>
               <li>
-                <Link href="/blog" className="hover:text-white">
+                <Link href="/blog" prefetch={false} className="hover:text-white">
                   All 10 Philippines Billing Guides
                 </Link>
               </li>
               <li>
-                <Link href="/contact" className="hover:text-white">
+                <Link href="/contact" prefetch={false} className="hover:text-white">
                   Contact Us &amp; Support
                 </Link>
               </li>
               <li>
-                <Link href="/privacy-policy" className="hover:text-white">
+                <Link href="/privacy-policy" prefetch={false} className="hover:text-white">
                   Privacy Policy (Google Play Compliant)
                 </Link>
               </li>
               <li>
-                <Link href="/delete-account" className="hover:text-white">
+                <Link href="/delete-account" prefetch={false} className="hover:text-white">
                   Delete Account &amp; Data Request
                 </Link>
               </li>
               <li>
-                <Link href="/html-sitemap" className="hover:text-white">
+                <Link href="/html-sitemap" prefetch={false} className="hover:text-white">
                   Full HTML Site Directory &amp; Index
                 </Link>
               </li>
@@ -106,6 +106,7 @@ export function Footer() {
                 <li key={article.slug}>
                   <Link
                     href={`/blog/${article.slug}`}
+                    prefetch={false}
                     className="line-clamp-2 leading-snug transition hover:text-paktura-electric"
                   >
                     &rarr; {article.title}

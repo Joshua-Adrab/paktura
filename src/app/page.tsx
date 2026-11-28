@@ -2,6 +2,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { SITE_CONFIG, FAQ_ITEMS } from "@/data/seo-config";
 import { SEO_ARTICLES } from "@/data/articles";
+import {
+  GooglePlayButton,
+  AppStoreComingSoonButton,
+} from "@/components/StoreButtons";
 
 export default function HomePage() {
   const softwareAppSchema = {
@@ -102,56 +106,13 @@ export default function HomePage() {
                 We make it effortless—100% offline—and help you get paid faster.
               </p>
 
-              {/* App Store & Google Play Buttons matching proposed UI */}
+              {/* Google Play & iOS Coming Soon Store Buttons */}
               <div
                 id="download"
                 className="mt-8 flex flex-wrap items-center gap-4"
               >
-                <a
-                  href={SITE_CONFIG.playStoreUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-3 rounded-lg bg-paktura-charcoal px-5 py-3.5 text-white shadow-soft transition hover:bg-paktura-navy"
-                >
-                  <svg
-                    className="h-6 w-6 fill-current text-paktura-electric"
-                    viewBox="0 0 24 24"
-                    aria-hidden="true"
-                  >
-                    <path d="M3.609 1.814L13.792 12 3.61 22.186a1.996 1.996 0 0 1-.61-1.44V3.254c0-.56.23-1.07.609-1.44zm10.89 10.893l2.302 2.302-10.937 6.333 8.635-8.635zm3.199-3.198l2.807 1.626a1 1 0 0 1 0 1.73l-2.808 1.626L15.206 12l2.492-2.491zM5.864 2.658L16.8 8.99l-2.302 2.302-8.634-8.634z" />
-                  </svg>
-                  <div className="text-left">
-                    <div className="text-[10px] font-medium uppercase tracking-wider text-slate-300">
-                      Get it on
-                    </div>
-                    <div className="text-sm font-bold leading-tight">
-                      Google Play
-                    </div>
-                  </div>
-                </a>
-
-                <a
-                  href={SITE_CONFIG.playStoreUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-3 rounded-lg border border-paktura-navy/15 bg-paktura-navy px-5 py-3.5 text-white shadow-soft transition hover:bg-paktura-royal"
-                >
-                  <svg
-                    className="h-6 w-6 fill-current text-white"
-                    viewBox="0 0 24 24"
-                    aria-hidden="true"
-                  >
-                    <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.06.62-2.72 1.4-.58.68-1.1 1.79-.96 2.84 1.04.08 2.08-.52 2.72-1.3z" />
-                  </svg>
-                  <div className="text-left">
-                    <div className="text-[10px] font-medium uppercase tracking-wider text-slate-300">
-                      Download for
-                    </div>
-                    <div className="text-sm font-bold leading-tight">
-                      Android &amp; iOS
-                    </div>
-                  </div>
-                </a>
+                <GooglePlayButton />
+                <AppStoreComingSoonButton theme="light" />
               </div>
 
               {/* Quick Trust Pills */}
@@ -192,8 +153,12 @@ export default function HomePage() {
                   <Image
                     src="/images/paktura-dashboard.jpg"
                     alt="Paktura App Dashboard Screenshot showing ₱1,153,827.69 Collected This Month, New Invoice, Official Receipt, and Paid OR-2026-0001"
-                    width={540}
-                    height={1170}
+                    width={290}
+                    height={628}
+                    sizes="(max-width: 640px) 265px, 290px"
+                    quality={75}
+                    decoding="sync"
+                    fetchPriority="high"
                     className="h-auto w-full object-cover"
                     priority
                   />
@@ -268,7 +233,7 @@ export default function HomePage() {
       {/* =====================================================================
           3. AUTOMATED BILLING & RESIBO TRACKING (01 / 02 / 03 Cards + Quote Box)
       ===================================================================== */}
-      <section id="how-it-works" className="py-20 lg:py-28">
+      <section id="how-it-works" className="content-auto py-20 lg:py-28">
         <div className="mx-auto max-w-7xl px-6 lg:px-10">
           {/* Top Row: Heading Left + Floating Quote Callout Right */}
           <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12">
@@ -361,7 +326,7 @@ export default function HomePage() {
       {/* =====================================================================
           4. "SAVE MONEY WITH PROPER CALCULATION" SPLIT SECTION + ORBIT PHONE
       ===================================================================== */}
-      <section className="border-y border-paktura-border/70 bg-white py-20 lg:py-28">
+      <section className="content-auto border-y border-paktura-border/70 bg-white py-20 lg:py-28">
         <div className="mx-auto max-w-7xl px-6 lg:px-10">
           <div className="grid grid-cols-1 items-center gap-14 lg:grid-cols-12">
             {/* Left Copy + Tinted Callout Card */}
@@ -488,7 +453,7 @@ export default function HomePage() {
       ===================================================================== */}
       <section
         id="features"
-        className="bg-paktura-surfaceMuted py-20 lg:py-28"
+        className="content-auto bg-paktura-surfaceMuted py-20 lg:py-28"
       >
         <div className="mx-auto max-w-7xl px-6 lg:px-10">
           <div className="max-w-xl">
@@ -564,7 +529,7 @@ export default function HomePage() {
       {/* =====================================================================
           6. TESTIMONIALS SECTION (Copied from Proposed UI Bottom-Right)
       ===================================================================== */}
-      <section id="testimonials" className="py-20 lg:py-28">
+      <section id="testimonials" className="content-auto py-20 lg:py-28">
         <div className="mx-auto max-w-7xl px-6 lg:px-10">
           <div className="flex items-center justify-between">
             <h2 className="text-3xl font-extrabold tracking-tight text-paktura-navy sm:text-4xl">
@@ -639,7 +604,7 @@ export default function HomePage() {
       ===================================================================== */}
       <section
         id="pricing"
-        className="border-y border-paktura-border/70 bg-white py-20 lg:py-28"
+        className="content-auto border-y border-paktura-border/70 bg-white py-20 lg:py-28"
       >
         <div className="mx-auto max-w-5xl px-6 lg:px-10">
           <div className="text-center">
@@ -727,7 +692,7 @@ export default function HomePage() {
       {/* =====================================================================
           8. 10 HELPFUL SEO ARTICLES & GUIDES HUB (Aggressive PH Content SEO)
       ===================================================================== */}
-      <section className="py-20 lg:py-28">
+      <section className="content-auto py-20 lg:py-28">
         <div className="mx-auto max-w-7xl px-6 lg:px-10">
           <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
             <div>
@@ -740,6 +705,7 @@ export default function HomePage() {
             </div>
             <Link
               href="/blog"
+              prefetch={false}
               className="text-sm font-extrabold text-paktura-electric hover:underline"
             >
               View All 10 Articles &rarr;
@@ -762,6 +728,7 @@ export default function HomePage() {
                   <h3 className="mt-4 text-base font-extrabold leading-snug text-paktura-navy">
                     <Link
                       href={`/blog/${article.slug}`}
+                      prefetch={false}
                       className="hover:text-paktura-electric"
                     >
                       {article.title}
@@ -774,6 +741,7 @@ export default function HomePage() {
                 <div className="mt-5 pt-3 border-t border-paktura-border/60">
                   <Link
                     href={`/blog/${article.slug}`}
+                    prefetch={false}
                     className="inline-flex items-center gap-1.5 text-xs font-extrabold text-paktura-electric"
                   >
                     <span>Read Full Guide</span>
@@ -791,7 +759,7 @@ export default function HomePage() {
       ===================================================================== */}
       <section
         id="faq"
-        className="border-t border-paktura-border/70 bg-paktura-surfaceMuted py-20 lg:py-28"
+        className="content-auto border-t border-paktura-border/70 bg-paktura-surfaceMuted py-20 lg:py-28"
       >
         <div className="mx-auto max-w-4xl px-6 lg:px-10">
           <div className="text-center">
