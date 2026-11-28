@@ -7,7 +7,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const staticRoutes: MetadataRoute.Sitemap = [
     {
-      url: SITE_CONFIG.domain,
+      url: `${SITE_CONFIG.domain}/`,
       lastModified: now,
       changeFrequency: "daily",
       priority: 1.0,
