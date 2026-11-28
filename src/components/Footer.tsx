@@ -39,12 +39,6 @@ export function Footer() {
               <GooglePlayButton compact />
               <AppStoreComingSoonButton theme="dark" compact />
             </div>
-            <p className="mt-4 text-xs text-slate-400">
-              Package ID:{" "}
-              <code className="rounded bg-white/10 px-1.5 py-0.5 text-slate-200">
-                {SITE_CONFIG.packageId}
-              </code>
-            </p>
           </div>
 
           {/* Col 2: Product & Compliance Links */}
